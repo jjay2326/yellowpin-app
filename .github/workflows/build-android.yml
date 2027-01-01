@@ -1,0 +1,90 @@
+name: Build YellowPin Android APK
+
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build Jobseeker & Institute APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare Jobseeker & Institute web bundle (www/)
+        run: node scripts/prepare-www.js
+
+      - name: Initialize Capacitor Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Set YellowPin yellow theme colors on Android status bar
+        run: |
+          mkdir -p android/app/src/main/res/values
+          cat > android/app/src/main/res/values/colors.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="colorPrimary">#FACC15</color>
+              <color name="colorPrimaryDark">#EAB308</color>
+              <color name="colorAccent">#18181B</color>
+              <color name="ic_launcher_background">#FACC15</color>
+          </resources>
+          EOF
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk YellowPin-Jobseeker-Institute.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YellowPin-Android-APK
+          path: YellowPin-Jobseeker-Institute.apk
+          retention-days: 30
+
+      - name: Publish Latest APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-android-apk
+          name: YellowPin Android App (Latest)
+          body: |
+            Installable Android APK for **YellowPin (Jobseeker & Institute)**.
+            - Supports **ITI Students** and **Skill Center Students** (85 Skill India courses across 3/6/9/12 months)
+            - Supports **ITI Institutes** (71 CTS trades + 946 Maharashtra colleges) & **Skill Development Centers**
+            - **10 Indian Languages** with optional on-screen local language keyboard
+            - **Note:** The separate Recruiter web portal (`recruiter.html`) is not bundled into this APK.
+          files: YellowPin-Jobseeker-Institute.apk
+          make_latest: "true"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
