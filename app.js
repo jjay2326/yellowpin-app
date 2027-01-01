@@ -3844,6 +3844,92 @@
     }
   });
 
+  // ---- Android / Browser Hardware Back Button Handler ----
+  function getPreviousScreen() {
+    switch (state.screen) {
+      case "student-jobs":
+        return state.student.category === "skill" ? "student-step2" : "student-step4";
+      case "student-step4":
+        return "student-step3";
+      case "student-step3":
+        return "student-step2";
+      case "student-step2":
+        return "student-step1";
+      case "student-step1":
+        return "language";
+      case "language":
+        return "student-subtype";
+      case "student-subtype":
+        return "role";
+      case "inst-dashboard":
+        return "inst-step2";
+      case "inst-step2":
+        return "inst-step1";
+      case "inst-step1":
+        return "inst-subtype";
+      case "inst-subtype":
+        return "role";
+      case "role":
+      default:
+        return null;
+    }
+  }
+
+  function handleBackNavigation() {
+    // 1. Close open modal first
+    if (activeModal) {
+      activeModal = null;
+      renderModal();
+      return true;
+    }
+    // 2. Close open on-screen local keyboard
+    if (window.YELLOWPIN_KB && window.YELLOWPIN_KB.isOpen()) {
+      window.YELLOWPIN_KB.close();
+      const kbBtn = document.querySelector("[data-action='toggle-local-kb']");
+      if (kbBtn) {
+        kbBtn.classList.remove("active");
+        kbBtn.setAttribute("aria-pressed", "false");
+      }
+      return true;
+    }
+    // 3. Close open trade / course dropdown
+    if (state.tradePickerOpen || state.instCatalogOpen) {
+      state.tradePickerOpen = false;
+      state.instCatalogOpen = false;
+      render();
+      return true;
+    }
+    // 4. Go back to exact previous step/screen
+    const prev = getPreviousScreen();
+    if (prev) {
+      go(prev);
+      return true;
+    }
+    // On home ("role") screen with nothing open -> let Android exit/minimize
+    return false;
+  }
+
+  window.YELLOWPIN_HANDLE_BACK = handleBackNavigation;
+
+  // Browser back-button support (syncs history stack cleanly)
+  if (window.history && window.history.pushState) {
+    try {
+      window.history.replaceState({ screen: state.screen }, "", "#/" + state.screen);
+    } catch {
+      // Ignore file:// restrictions
+    }
+    window.addEventListener("popstate", () => {
+      const handled = handleBackNavigation();
+      if (handled) {
+        try {
+          window.history.pushState({ screen: state.screen }, "", "#/" + state.screen);
+        } catch {
+          // Ignore
+        }
+      }
+    });
+  }
+
   // Live cross-tab sync when recruiter posts/updates jobs in recruiter.html
   window.addEventListener("storage", (ev) => {
     if (ev.key === RECRUITER_JOBS_KEY && state.screen === "student-jobs") {
