@@ -1171,7 +1171,7 @@
               }
 
               <div class="field">
-                <span class="field-label">${esc(isRegional() ? t("statusLabel") : "Course Status")} <span class="req-star">*</span></span>
+                <span class="field-label"><span>${esc(isRegional() ? t("statusLabel") : "Course Status")} <span class="req-star">*</span></span></span>
                 <div class="tap-grid">
                   <button type="button" class="tap-btn ${s.status === "pursuing" ? "active" : ""}" data-action="set-student-status" data-status="pursuing">${esc(t("pursuing"))}</button>
                   <button type="button" class="tap-btn ${s.status === "passout" ? "active" : ""}" data-action="set-student-status" data-status="passout">${esc(isRegional() ? t("passout") : "Completed")}</button>
@@ -1241,7 +1241,7 @@
               </div>
 
               <div class="field">
-                <span class="field-label">${esc(rt("itiTypeLabel"))} <span class="req-star">*</span></span>
+                <span class="field-label"><span>${esc(rt("itiTypeLabel"))} <span class="req-star">*</span></span></span>
                 <div class="tap-grid">
                   <button type="button" class="tap-btn ${s.itiType === "gov" ? "active" : ""}" data-action="set-s-field" data-field="itiType" data-val="gov">${esc(rt("govIti"))}</button>
                   <button type="button" class="tap-btn ${s.itiType === "private" ? "active" : ""}" data-action="set-s-field" data-field="itiType" data-val="private">${esc(rt("pvtIti"))}</button>
@@ -1353,7 +1353,7 @@
               }
 
               <div class="field">
-                <span class="field-label">${esc(rt("affLabel"))} <span class="req-star">*</span></span>
+                <span class="field-label"><span>${esc(rt("affLabel"))} <span class="req-star">*</span></span></span>
                 <div class="tap-grid cols-3">
                   <button type="button" class="tap-btn ${s.board === "ncvt" ? "active" : ""}" data-action="set-s-field" data-field="board" data-val="ncvt">${esc(rt("ncvt"))}</button>
                   <button type="button" class="tap-btn ${s.board === "scvt" ? "active" : ""}" data-action="set-s-field" data-field="board" data-val="scvt">${esc(rt("scvt"))}</button>
@@ -1362,7 +1362,7 @@
               </div>
 
               <div class="field">
-                <span class="field-label">${esc(t("statusLabel"))} <span class="req-star">*</span></span>
+                <span class="field-label"><span>${esc(t("statusLabel"))} <span class="req-star">*</span></span></span>
                 <div class="tap-grid">
                   <button type="button" class="tap-btn ${s.status === "pursuing" ? "active" : ""}" data-action="set-student-status" data-status="pursuing">${esc(t("pursuing"))}</button>
                   <button type="button" class="tap-btn ${s.status === "passout" ? "active" : ""}" data-action="set-student-status" data-status="passout">${esc(t("passout"))}</button>
@@ -1486,7 +1486,7 @@
               </div>
 
               <div class="field">
-                <span class="field-label">${esc(rt("prefLocLabel"))} <span class="req-star">*</span></span>
+                <span class="field-label"><span>${esc(rt("prefLocLabel"))} <span class="req-star">*</span></span></span>
                 <div class="tap-grid cols-3">
                   ${PREF_CITIES.map((city) => {
                     const active = (s.preferredLocations || []).includes(city);
@@ -1592,7 +1592,7 @@
               </div>
 
               <div class="field">
-                <span class="field-label">${esc(rt("subcatPrompt"))} <span class="req-star">*</span></span>
+                <span class="field-label"><span>${esc(rt("subcatPrompt"))} <span class="req-star">*</span></span></span>
                 <div class="pref-card-list">
                   ${SUBCAT_KEYS.map((sk) => {
                     const active = (s.preferredSubcats || []).includes(sk);
@@ -2439,7 +2439,7 @@
 
             <div class="form-stack">
               <div class="field">
-                <span class="field-label">${isSkill ? "Center Ownership Type" : "Institute Type"} <span class="req-star">*</span></span>
+                <span class="field-label"><span>${isSkill ? "Center Ownership Type" : "Institute Type"} <span class="req-star">*</span></span></span>
                 <div class="toggle-grid">
                   <button
                     type="button"
@@ -2462,7 +2462,7 @@
 
               <div class="field">
                 <div class="flex-between">
-                  <span class="field-label">${isSkill ? `Courses Available &amp; Duration (${pool.length} Skill Courses)` : `Trades Available &amp; Duration (${pool.length} CTS Trades)`} <span class="req-star">*</span></span>
+                  <span class="field-label"><span>${isSkill ? `Courses Available &amp; Duration (${pool.length} Skill Courses)` : `Trades Available &amp; Duration (${pool.length} CTS Trades)`} <span class="req-star">*</span></span></span>
                   <span class="badge badge-yellow" id="inst-selected-badge">${selectedCount} Selected</span>
                 </div>
                 <div class="field-hint">
