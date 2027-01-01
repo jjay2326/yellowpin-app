@@ -62,6 +62,11 @@ jobs:
               <color name="colorPrimary">#FACC15</color>
               <color name="colorPrimaryDark">#EAB308</color>
               <color name="colorAccent">#18181B</color>
+          </resources>
+          EOF
+          cat > android/app/src/main/res/values/ic_launcher_background.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
               <color name="ic_launcher_background">#FACC15</color>
           </resources>
           EOF
