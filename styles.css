@@ -79,36 +79,40 @@ button, input, textarea, select {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(228, 228, 231, 0.8);
+  border-bottom: 1px solid rgba(228, 228, 231, 0.85);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .topbar-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 12px 18px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   cursor: pointer;
   background: none;
   border: none;
   padding: 0;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: var(--yp-yellow);
   display: grid;
   place-items: center;
@@ -124,7 +128,7 @@ button, input, textarea, select {
 }
 
 .brand-name {
-  font-size: 1.2rem;
+  font-size: 1.08rem;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--yp-ink);
@@ -144,8 +148,10 @@ button, input, textarea, select {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .lang-pill-select {
@@ -154,14 +160,17 @@ button, input, textarea, select {
   background: var(--yp-yellow-tint);
   border: 1.5px solid var(--yp-yellow-border);
   border-radius: 999px;
-  padding: 7px 30px 7px 12px;
-  font-size: 0.82rem;
+  padding: 6px 24px 6px 10px;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--yp-amber-text);
   cursor: pointer;
+  white-space: nowrap;
+  max-width: 120px;
+  text-overflow: ellipsis;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23854D0E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 10px center;
+  background-position: right 8px center;
   transition: all 0.15s ease;
 }
 
@@ -174,15 +183,17 @@ button, input, textarea, select {
 .btn-ghost-sm {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: var(--yp-white);
   border: 1px solid var(--yp-border);
   border-radius: 999px;
-  padding: 7px 12px;
-  font-size: 0.82rem;
+  padding: 6px 10px;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--yp-ink-secondary);
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
@@ -482,10 +493,10 @@ button, input, textarea, select {
   right: 0;
   bottom: 0;
   z-index: 35;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--yp-border);
-  padding: 12px 18px;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
 }
 
 .sticky-bottom-inner {
@@ -1873,7 +1884,11 @@ button, input, textarea, select {
 }
 
 .reg-step-wrap {
-  padding-bottom: 84px;
+  padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+}
+
+.lang-screen-wrap {
+  padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
 }
 
 .search-filter-row.cols-3 {
@@ -2260,14 +2275,16 @@ body.yp-kb-open {
 .kb-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 7px 12px;
+  gap: 4px;
+  padding: 6px 8px;
   border-radius: 999px;
   border: 1.5px solid var(--yp-border);
   background: var(--yp-white);
   color: var(--yp-ink);
-  font-size: 0.82rem;
+  font-size: 0.74rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: all 0.14s ease;
 }
@@ -2288,7 +2305,7 @@ body.yp-kb-open {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   z-index: 95;
   width: min(760px, calc(100vw - 16px));
   background: var(--yp-white);
@@ -2477,10 +2494,46 @@ body.yp-kb-open {
     padding: 18px;
   }
   .topbar-inner {
-    padding: 10px 14px;
+    padding: 9px 10px;
+    gap: 6px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .brand-name {
+    font-size: 1rem;
   }
   .brand-sub {
     display: none;
+  }
+  .topbar-actions {
+    gap: 5px;
+  }
+  .lang-pill-select {
+    padding: 5px 22px 5px 8px;
+    font-size: 0.74rem;
+    max-width: 96px;
+  }
+  .btn-ghost-sm {
+    padding: 5px 9px;
+    font-size: 0.74rem;
+  }
+  .topbar .kb-toggle-btn {
+    padding: 5px 7px;
+    font-size: 0.7rem;
+  }
+  .tap-btn {
+    padding: 10px 8px;
+    font-size: 0.84rem;
+  }
+  .sticky-bottom-inner {
+    gap: 8px;
+  }
+  .sticky-bottom-inner .btn-secondary,
+  .sticky-bottom-inner .btn-primary {
+    padding: 12px 14px;
+    font-size: 0.92rem;
   }
   .form-actions {
     flex-direction: column-reverse;
